@@ -1,0 +1,25 @@
+{
+  "title": "Awesome Mouseless",
+  "purpose": "System-wide keyboard-first pointer and interface navigation tools.",
+  "kind": "mouseless",
+  "categories": [
+    "Grid and pointer navigation",
+    "Semantic navigation",
+    "Built-in accessibility",
+    "Hybrid navigation"
+  ],
+  "metadata_fields": [
+    "platforms",
+    "os_versions",
+    "display_servers",
+    "navigation_modes",
+    "drag_scroll",
+    "multi_monitor",
+    "permissions",
+    "license_pricing",
+    "installation",
+    "limitations",
+    "evidence_class"
+  ],
+  "launch_gate": "20 documented tools with cross-platform comparisons"
+}

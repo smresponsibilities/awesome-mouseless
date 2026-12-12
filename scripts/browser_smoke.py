@@ -105,7 +105,13 @@ class BrowserSmoke(unittest.TestCase):
 
     def test_no_javascript(self):
         page = self.page(js=False)
-        self.load_page(page, render_html(fixtures(1), CONFIG))
+        # A navigation creates the document with scripting disabled.
+        # set_content uses document.write, which may parse noscript as raw text.
+        # Fulfill exactly this synthetic URL locally; all other requests are blocked.
+        html = render_html(fixtures(1), CONFIG)
+        origin = "https://catalog.invalid/"
+        page.route(origin, lambda route: route.fulfill(status=200, content_type="text/html; charset=utf-8", body=html))
+        page.goto(origin, wait_until="load")
         expect(page.get_by_role("searchbox")).to_be_disabled()
         expect(page.get_by_text("Filtering requires JavaScript.", exact=False)).to_be_visible()
         expect(page.locator("article")).to_be_visible()
@@ -118,8 +124,13 @@ class BrowserSmoke(unittest.TestCase):
         self.assertIn(old, html)
         page = self.page()
         self.load_page(page, html.replace(old, "const hidden=false", 1))
+        search = page.get_by_role("searchbox", name="Filter catalog")
+        expect(search).to_be_enabled()
+        expect(page.locator("#count")).to_have_text("50 entries")
+        search.fill("  नमस्ते  ")
         with self.assertRaises(AssertionError):
-            self.assert_filter(page, 50)
+            expect(page.locator("#count")).to_have_text("1 entry", timeout=500)
+        expect(page.locator("#count")).to_have_text("50 entries")
 
     def test_mutant_empty_is_rejected(self):
         html = render_html([], CONFIG)

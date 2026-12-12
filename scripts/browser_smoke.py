@@ -113,7 +113,10 @@ class BrowserSmoke(unittest.TestCase):
         page.route(origin, lambda route: route.fulfill(status=200, content_type="text/html; charset=utf-8", body=html))
         page.goto(origin, wait_until="load")
         expect(page.get_by_role("searchbox")).to_be_disabled()
-        expect(page.get_by_text("Filtering requires JavaScript.", exact=False)).to_be_visible()
+        # Playwright text matching deliberately skips NOSCRIPT elements.
+        fallback = page.locator("noscript > p")
+        expect(fallback).to_be_visible()
+        self.assertEqual(fallback.inner_text(), "Filtering requires JavaScript. All approved entries remain available below.")
         expect(page.locator("article")).to_be_visible()
         expect(page.get_by_role("link", name="Synthetic tool 00000")).to_be_visible()
         page.screenshot(path=OUTPUT / "no-javascript.png")

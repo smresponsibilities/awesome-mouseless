@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "id": "keynavish",
+    "name": "keynavish",
+    "category": "Grid and pointer navigation",
+    "url": "https://github.com/lesderid/keynavish",
+    "description": "Windows keyboard-driven mouse navigation using keynav-compatible configuration.",
+    "sources": [
+      "https://github.com/lesderid/keynavish",
+      "https://github.com/lesderid/keynavish/releases/tag/v1.8.0",
+      "https://github.com/smresponsibilities/awesome-mouseless/issues/2#issuecomment-7739072589"
+    ],
+    "verified_on": "2026-12-15",
+    "status": "documented",
+    "metadata": {
+      "platforms": "Windows",
+      "os_versions": "Upstream README states XP and later; current Windows 11 compatibility not independently verified",
+      "display_servers": "Windows desktop; no Linux compositor support claimed",
+      "navigation_modes": "Keyboard-driven pointer control with keynav-compatible configuration",
+      "drag_scroll": "Not independently verified",
+      "multi_monitor": "Unknown; not tested",
+      "permissions": "Not independently verified",
+      "license_pricing": "GPL-2.0; commercial licensing also offered by maintainer",
+      "installation": "Download release executable; optional startup through tray menu",
+      "limitations": "Upstream documents compatibility exceptions; current OS behavior and runtime not independently tested",
+      "evidence_class": "Maintainer documentation and release metadata; no independent runtime test"
+    }
+  }
+]

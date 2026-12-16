@@ -4,7 +4,9 @@ System-wide keyboard-first pointer and interface navigation tools.
 
 Draft infrastructure. Only reviewed, approved entries may appear here.
 
-No approved entries yet. This is not a launch-ready directory.
+## Grid and pointer navigation
+
+- [keynavish](<https://github.com/lesderid/keynavish>) - Windows keyboard-driven mouse navigation using keynav-compatible configuration.
 
 ## Contributing
 

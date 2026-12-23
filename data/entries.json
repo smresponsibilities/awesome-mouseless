@@ -25,5 +25,32 @@
       "limitations": "Upstream documents compatibility exceptions; current OS behavior and runtime not independently tested",
       "evidence_class": "Maintainer documentation and release metadata; no independent runtime test"
     }
+  },
+  {
+    "id": "clickless",
+    "name": "Clickless",
+    "category": "Grid and pointer navigation",
+    "url": "https://github.com/smresponsibilities/clickless",
+    "description": "Keyboard-driven mouse replacement: jump to a labeled on-screen region, refine the target, then click, scroll or move the pointer with Vim-style keys.",
+    "sources": [
+      "https://github.com/smresponsibilities/clickless",
+      "https://github.com/smresponsibilities/clickless/releases/tag/v0.1.3",
+      "https://shivammahajan.com/clickless/"
+    ],
+    "verified_on": "2026-12-23",
+    "status": "documented",
+    "metadata": {
+      "platforms": "Windows (primary); macOS and Linux (X11) experimental",
+      "os_versions": "Windows 10/11 documented; macOS universal build ad-hoc signed; Linux X11, Wayland not supported",
+      "display_servers": "Windows desktop; Linux X11 only, no native Wayland support",
+      "navigation_modes": "On-screen labeled grid selection with refinement, plus Vim-style keys for click, scroll and pointer movement",
+      "drag_scroll": "Scroll supported via keyboard keys; drag behavior not independently verified",
+      "multi_monitor": "Unknown; not independently tested",
+      "permissions": "Accessibility permission on macOS; X11 input access on Linux; not independently verified",
+      "license_pricing": "Apache-2.0; free",
+      "installation": "Prebuilt release archives (ZIP, DEB, tar.gz); Scoop bucket available; browser playground for practice without install",
+      "limitations": "macOS build not notarized; Linux support experimental; runtime behavior not independently tested on all platforms",
+      "evidence_class": "Maintainer documentation, release metadata and public download artifacts; no independent runtime test"
+    }
   }
 ]
